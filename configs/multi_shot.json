@@ -1,0 +1,867 @@
+{
+  "move_drill": {
+    "move_fraction": 0.5,
+    "seed": 90144,
+    "distance_m": [
+      0.5,
+      3.0
+    ],
+    "curriculum": {
+      "edges": [
+        0.5,
+        1.0,
+        1.5,
+        2.0,
+        2.5
+      ],
+      "initial": [
+        0.2,
+        0.4,
+        0.3,
+        0.1
+      ],
+      "floor": [
+        0.2,
+        0.1,
+        0.1,
+        0.05
+      ],
+      "interval": 50,
+      "min_count": 200,
+      "blend": 0.25,
+      "threshold_m": 0.35,
+      "score": "4*p*(1-p) * clamp((.20-fall)/.10,0,1), p=within35_at_eta"
+    },
+    "eta_bonus": 15.0,
+    "speed_score": "positive_along_over_required_clipped_0_1",
+    "eta_sigma_m": 0.35,
+    "task_split": "fixed by court, evaluation all real",
+    "pd": "shared original fore/backhand arm blend",
+    "distillation": false
+  },
+  "opening": {
+    "probability": 0.15,
+    "seed": 80144,
+    "root_xy": [
+      -2.7,
+      0.69
+    ],
+    "height_limit": 1.15,
+    "drop": [
+      -2.55,
+      0.0,
+      2.2
+    ],
+    "evaluation": "existing receive-only tests unchanged"
+  },
+  "real": {
+    "weights": [
+      3,
+      0,
+      0,
+      3,
+      5,
+      5,
+      8.0
+    ],
+    "caps": [
+      15,
+      8
+    ],
+    "corner": {
+      "xy_m": [
+        [
+          0.0,
+          -2.5899999141693115
+        ],
+        [
+          0.0,
+          2.5899999141693115
+        ],
+        [
+          6.699999809265137,
+          -2.5899999141693115
+        ],
+        [
+          6.699999809265137,
+          2.5899999141693115
+        ]
+      ],
+      "sampling": "uniform once per feed",
+      "seed": 40144,
+      "obs": "columns 242-243: court-local target XY in metres",
+      "scale_m": 3.0,
+      "event": "predicted in after actual crossing, exponential distance"
+    },
+    "progress": "disabled",
+    "launch_product": "disabled",
+    "swing_guidance": "through first contact inclusive, rearm on each new feed",
+    "prediction_dt": 0.025,
+    "bank": "paired.npz + fast.npy (train only)",
+    "fast_mix": {
+      "distance_edges": [
+        0,
+        0.6,
+        1.5,
+        2.5
+      ],
+      "distance_prob": [
+        0.2,
+        0.4,
+        0.4
+      ],
+      "eta": [
+        "original",
+        [
+          1,
+          1.4
+        ],
+        [
+          0.7,
+          1
+        ],
+        [
+          0.5,
+          0.7
+        ]
+      ],
+      "conditional_prob": [
+        [
+          0.15,
+          0.15,
+          0.45,
+          0.25
+        ],
+        [
+          0.15,
+          0.2,
+          0.55,
+          0.1
+        ],
+        [
+          0.2,
+          0.55,
+          0.25,
+          0.0
+        ]
+      ],
+      "generation_seed": 60144,
+      "mix_seed": 70144,
+      "max_d_per_eta": 2.1,
+      "per_new_tier": 8000,
+      "follow_fallback": "prefer same distance over same tier, then any feasible",
+      "speed_edges_ms": [
+        0,
+        0.5,
+        1,
+        1.5,
+        2,
+        "inf"
+      ]
+    },
+    "start_sampling": {
+      "center": [
+        -3.4,
+        0
+      ],
+      "fixed_probability": 0.2,
+      "random_half_width_m": 1,
+      "pair_seed": 30144,
+      "mixed_test_seed": 32063,
+      "train_n": 40000,
+      "test_n": 3000,
+      "mixed_test_n": 15000,
+      "method": "one fixed and four matched translated feeds per base trajectory, draw with replacement"
+    },
+    "base_bank_sampling": {
+      "original_base_only": {
+        "bins": [
+          [
+            0,
+            0.3,
+            1.0,
+            1.5,
+            10
+          ],
+          [
+            0.3,
+            0.6,
+            1.1,
+            1.6,
+            15
+          ],
+          [
+            0.6,
+            1.0,
+            1.2,
+            1.8,
+            20
+          ],
+          [
+            1.0,
+            1.5,
+            1.4,
+            2.0,
+            30
+          ],
+          [
+            1.5,
+            2.0,
+            1.6,
+            2.2,
+            25
+          ]
+        ],
+        "test_bins": [
+          [
+            0,
+            0.3,
+            1.0,
+            1.5,
+            15
+          ],
+          [
+            0.3,
+            0.6,
+            1.1,
+            1.6,
+            25
+          ],
+          [
+            0.6,
+            1.0,
+            1.2,
+            1.8,
+            30
+          ],
+          [
+            1.0,
+            1.5,
+            1.4,
+            2.0,
+            25
+          ],
+          [
+            1.5,
+            2.0,
+            1.6,
+            2.2,
+            5
+          ]
+        ],
+        "sector_centers_deg": [
+          0,
+          45,
+          90,
+          135,
+          180,
+          225,
+          270,
+          315
+        ],
+        "train": {
+          "seed": 144,
+          "groups": [
+            {
+              "n": 640,
+              "d": [
+                0.008628086255092501,
+                0.29996148909966874
+              ],
+              "eta": [
+                1.0144692325038003,
+                1.447150025464403
+              ],
+              "sectors": [
+                80,
+                80,
+                80,
+                80,
+                80,
+                80,
+                80,
+                80
+              ],
+              "forehand": 0.4921875
+            },
+            {
+              "n": 960,
+              "d": [
+                0.3000565639363736,
+                0.5998050323021846
+              ],
+              "eta": [
+                1.102155784285959,
+                1.4514021316092665
+              ],
+              "sectors": [
+                120,
+                120,
+                120,
+                120,
+                120,
+                120,
+                120,
+                120
+              ],
+              "forehand": 0.465625
+            },
+            {
+              "n": 1280,
+              "d": [
+                0.6003069401429468,
+                0.999986430673879
+              ],
+              "eta": [
+                1.20034241878461,
+                1.7996201267543808
+              ],
+              "sectors": [
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160
+              ],
+              "forehand": 0.48515625
+            },
+            {
+              "n": 1920,
+              "d": [
+                1.00003224510639,
+                1.4999396596659664
+              ],
+              "eta": [
+                1.4029230084849067,
+                1.9998789821453298
+              ],
+              "sectors": [
+                240,
+                240,
+                240,
+                240,
+                240,
+                240,
+                240,
+                240
+              ],
+              "forehand": 0.4921875
+            },
+            {
+              "n": 1600,
+              "d": [
+                1.500033358133317,
+                1.9974434567800767
+              ],
+              "eta": [
+                1.6002330477789037,
+                2.082989317576389
+              ],
+              "sectors": [
+                200,
+                200,
+                200,
+                200,
+                200,
+                200,
+                200,
+                200
+              ],
+              "forehand": 0.495625
+            }
+          ],
+          "mean_distance": 1.0551354729586129,
+          "min_net": 1.7997617535432386
+        },
+        "test": {
+          "seed": 2063,
+          "groups": [
+            {
+              "n": 360,
+              "d": [
+                0.010957475530325642,
+                0.2992574446306241
+              ],
+              "eta": [
+                1.013914017744534,
+                1.4443105649470864
+              ],
+              "sectors": [
+                45,
+                45,
+                45,
+                45,
+                45,
+                45,
+                45,
+                45
+              ],
+              "forehand": 0.45
+            },
+            {
+              "n": 600,
+              "d": [
+                0.3005681375929571,
+                0.5998382738401103
+              ],
+              "eta": [
+                1.1034239937421613,
+                1.4594206857747847
+              ],
+              "sectors": [
+                75,
+                75,
+                75,
+                75,
+                75,
+                75,
+                75,
+                75
+              ],
+              "forehand": 0.46
+            },
+            {
+              "n": 720,
+              "d": [
+                0.6003030746416828,
+                0.9985128489916195
+              ],
+              "eta": [
+                1.202669121383791,
+                1.799004218425091
+              ],
+              "sectors": [
+                90,
+                90,
+                90,
+                90,
+                90,
+                90,
+                90,
+                90
+              ],
+              "forehand": 0.49444444444444446
+            },
+            {
+              "n": 600,
+              "d": [
+                1.0008452820799612,
+                1.4996872689171765
+              ],
+              "eta": [
+                1.4056393628228,
+                1.9995855396277686
+              ],
+              "sectors": [
+                75,
+                75,
+                75,
+                75,
+                75,
+                75,
+                75,
+                75
+              ],
+              "forehand": 0.49833333333333335
+            },
+            {
+              "n": 120,
+              "d": [
+                1.5000686713620028,
+                1.9999531707399858
+              ],
+              "eta": [
+                1.6235127893418804,
+                2.0756286634565253
+              ],
+              "sectors": [
+                15,
+                15,
+                15,
+                15,
+                15,
+                15,
+                15,
+                15
+              ],
+              "forehand": 0.48333333333333334
+            }
+          ],
+          "mean_distance": 0.7761540524725906,
+          "min_net": 1.9158714206177982
+        }
+      },
+      "draw_weights": [
+        0.05,
+        0.1,
+        0.2,
+        0.3,
+        0.25,
+        0.1
+      ],
+      "edges": [
+        0,
+        0.3,
+        0.6,
+        1,
+        1.5,
+        2,
+        2.5
+      ],
+      "extra": {
+        "seed": [
+          30144,
+          32063,
+          32064
+        ],
+        "axis": "court X only",
+        "eta": [
+          1.6,
+          2.2
+        ],
+        "n": [
+          8000,
+          600,
+          3000
+        ]
+      }
+    },
+    "self_xy_obs": "columns 244-245: live root XY minus court origin, metres",
+    "nominal_start_xy": [
+      -3.4,
+      0
+    ],
+    "net": "official physics",
+    "selector": "nearest foot goal at launch, locked"
+  },
+  "virtual": {
+    "source": "model_24643.pt",
+    "mode": "real_pair_corner",
+    "templates": [
+      "forehand.npz",
+      "backhand.npz"
+    ],
+    "equal_probability": false,
+    "seed": 20144,
+    "xy_offsets": [
+      [
+        0.12036510556936264,
+        -0.8057292699813843
+      ],
+      [
+        0.1228291392326355,
+        0.45848992466926575
+      ]
+    ],
+    "height": 0.9,
+    "arm_ids": [
+      2,
+      6,
+      10,
+      14
+    ],
+    "lead_s": 0.1,
+    "residual": ".30*tanh(action)",
+    "pose_weight": 3.0,
+    "pose_sigma": 0.35,
+    "velocity_weight": 0.9,
+    "velocity_sigma": 4.0,
+    "window": "cos^2 over +/-0.6s",
+    "recovery": 0.6,
+    "blend": "20 step full + 10 step smooth per side",
+    "preparation": "trunk relative -0.25s, sigma .10s/.15m",
+    "trajectory": "template last 11 frames max 1",
+    "face": "signed forward up 20deg",
+    "swing": "forward up 25deg, 3m/s active, 8m/s cap",
+    "reward_order": [
+      "feet_progress",
+      "arrival_bonus",
+      "foot_spacing",
+      "step_length_excess",
+      "support_foot_slip",
+      "excess_tilt",
+      "root_tilt",
+      "low_root",
+      "joint_angle_change",
+      "joint_velocity_change",
+      "failure",
+      "duration_s",
+      "target_proximity",
+      "yaw",
+      "racket_ground_pressure",
+      "backward_lean",
+      "upper_ready_pose",
+      "upper_vel",
+      "virtual_window",
+      "virtual_at_eta",
+      "virtual_face",
+      "virtual_swing_speed",
+      "virtual_backswing",
+      "virtual_direction",
+      "virtual_trajectory",
+      "arm_pose",
+      "arm_velocity",
+      "approach_velocity",
+      "early_arrival",
+      "return_center",
+      "recovery",
+      "legal_hit",
+      "predicted_clearance",
+      "over_net",
+      "in_court",
+      "corner_placement"
+    ]
+  },
+  "input": 245,
+  "actions": 23,
+  "courts": 2048,
+  "posture": {
+    "reference": "midreceive-frame0.json",
+    "upper_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      9,
+      10,
+      13,
+      14
+    ],
+    "upper_mse": 0.0,
+    "upper_deadband_rad": 0.2,
+    "upper_vel": 0.05,
+    "contact_per_s": 3.0,
+    "contact_per_Ns": 0.1,
+    "backward_deg": 5,
+    "backward_scale_deg": 15,
+    "backward_weight": 6.0
+  },
+  "updates": 1000,
+  "checkpoint_start": "model_24643.pt",
+  "training_seed": 144,
+  "eval_seed": 2063,
+  "episode_s": "five shots; per shot timeout ETA+4; observe last hit for at least 1s",
+  "control_dt": 0.02,
+  "target_bounds_xy_m": [
+    [
+      -6.551435470581055,
+      -2.2590789794921875
+    ],
+    [
+      -0.22856445610523224,
+      2.2590789794921875
+    ]
+  ],
+  "start_bounds_xy_m": [
+    [
+      -4.4,
+      -1.0
+    ],
+    [
+      -2.4,
+      1.0
+    ]
+  ],
+  "spawn_target_sampling": "flight to descending 0.9m; see expand_depth.py and sampling.json",
+  "nominal_foot_offsets_xy_m": [
+    [
+      0.028564453125,
+      0.2409210205078125
+    ],
+    [
+      -0.028564453125,
+      -0.2409210205078125
+    ]
+  ],
+  "nominal_gap_m": 0.4852169454097748,
+  "foot_spacing_window_m": [
+    0.31539100408554077,
+    0.8500000238418579
+  ],
+  "ready_deadline_s": 1.0,
+  "reset_pose": "ready8330-gap23.json",
+  "reference_file": "ready8330-gap23.json",
+  "output_scales": {
+    "leg": 0.38,
+    "other": 0.22
+  },
+  "network_output_clip": [
+    -10.0,
+    10.0
+  ],
+  "approach_velocity": {
+    "weight_per_s": 15.0,
+    "reserve_s": 0.4,
+    "fade": "linear last 0.4s",
+    "stop_m": 0.2,
+    "offset_m": 0.15,
+    "min_time_s": 0.1,
+    "cap_ms": 3.0,
+    "shape": "positive_along_over_required_clipped_0_1",
+    "when": "pre-contact and ETA positive, not failed"
+  },
+  "upper_vel_weight": 0.02,
+  "joint_velocity_change_weight": 0.02,
+  "progress_weight": 20.0,
+  "foot_spacing_weight": 25.0,
+  "duration_weight": 1.0,
+  "recovery_per_s": 5.0,
+  "movement_stage": {
+    "center_after_s": 0.2,
+    "center_radius_m": 0.25,
+    "center_speed_cap": 1.25,
+    "center_progress_per_m": 6.0,
+    "recovery_weight": 5.0,
+    "early_arrival_weight": 20.0,
+    "early_radius_m": 0.35,
+    "early_speed_ms": 2.0,
+    "early_time_s": 0.25,
+    "early_sigma_s": 0.2,
+    "arrival_threshold_s": 0.3,
+    "approach_weight": 15.0,
+    "approach_reserve_s": 0.4,
+    "approach_cap_ms": 3.0,
+    "center_xy": [
+      -3.35,
+      0.0
+    ],
+    "obs": "walk goal changes only after 0.2s, next feed overrides",
+    "recovery": "velocity vector tracks center, speed min(1.25,2*max(d-.25,0))"
+  },
+  "distance_prob": [
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.25,
+    0.1
+  ],
+  "max_shots": 5,
+  "rally_seed": 50144,
+  "grace_s": [
+    0.2,
+    0.4
+  ],
+  "progress_product": false,
+  "revoke_progress_on_failure": false,
+  "no_progress_window_s": 1.5,
+  "refresh_progress_distance_m": 0.03,
+  "max_step_length_m": 0.6,
+  "step_target_margin_m": 0.05,
+  "step_excess_weight": 250.0,
+  "support_slip_speed_mps": 0.35,
+  "support_slip_weight": 20.0,
+  "excess_tilt_limit_deg": 35.0,
+  "excess_tilt_scale_deg": 14.999999999999998,
+  "excess_tilt_weight": 3.0,
+  "first_arrival_bonus": "10-5*elapsed_fraction",
+  "racket_ground_force_n": 2.0,
+  "racket_contact_terminates": false,
+  "reward_terms": [
+    "feet_progress",
+    "arrival_bonus",
+    "foot_spacing",
+    "step_length_excess",
+    "support_foot_slip",
+    "excess_tilt",
+    "root_tilt",
+    "low_root",
+    "joint_angle_change",
+    "joint_velocity_change",
+    "failure",
+    "duration_s",
+    "target_proximity",
+    "yaw",
+    "racket_ground_pressure",
+    "backward_lean",
+    "upper_ready_pose",
+    "upper_vel",
+    "virtual_window",
+    "virtual_at_eta",
+    "virtual_face",
+    "virtual_swing_speed",
+    "virtual_backswing",
+    "virtual_direction",
+    "virtual_trajectory",
+    "arm_pose",
+    "arm_velocity",
+    "approach_velocity",
+    "early_arrival",
+    "return_center",
+    "recovery",
+    "legal_hit",
+    "predicted_clearance",
+    "over_net",
+    "in_court",
+    "corner_placement"
+  ],
+  "runner": {
+    "seed": 144,
+    "device": "cuda:0",
+    "num_steps_per_env": 24,
+    "max_iterations": 1000,
+    "empirical_normalization": null,
+    "obs_groups": {
+      "policy": [
+        "policy"
+      ],
+      "critic": [
+        "policy"
+      ]
+    },
+    "clip_actions": null,
+    "save_interval": 25,
+    "experiment_name": "wholebody_receive_move",
+    "run_name": "",
+    "logger": "tensorboard",
+    "neptune_project": "isaaclab",
+    "wandb_project": "isaaclab",
+    "resume": false,
+    "load_run": ".*",
+    "load_checkpoint": "model_.*.pt",
+    "class_name": "OnPolicyRunner",
+    "policy": {
+      "class_name": "ActorCritic",
+      "init_noise_std": 0.28,
+      "noise_std_type": "log",
+      "state_dependent_std": false,
+      "actor_obs_normalization": true,
+      "critic_obs_normalization": true,
+      "actor_hidden_dims": [
+        256,
+        256,
+        128
+      ],
+      "critic_hidden_dims": [
+        256,
+        256,
+        128
+      ],
+      "activation": "elu"
+    },
+    "algorithm": {
+      "class_name": "PPO",
+      "num_learning_epochs": 4,
+      "num_mini_batches": 4,
+      "learning_rate": 0.0003,
+      "schedule": "adaptive",
+      "gamma": 0.99,
+      "lam": 0.95,
+      "entropy_coef": 0.003,
+      "desired_kl": 0.01,
+      "max_grad_norm": 1.0,
+      "value_loss_coef": 1.0,
+      "use_clipped_value_loss": true,
+      "clip_param": 0.2,
+      "normalize_advantage_per_mini_batch": false,
+      "rnd_cfg": null,
+      "symmetry_cfg": null
+    }
+  }
+}

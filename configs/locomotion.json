@@ -1,0 +1,196 @@
+{
+  "input": 225,
+  "actions": 23,
+  "courts": 2048,
+  "posture": {
+    "reference": "midreceive-frame0.json",
+    "upper_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      9,
+      10,
+      13,
+      14
+    ],
+    "upper_mse": 0.0,
+    "upper_deadband_rad": 0.2,
+    "upper_vel": 0.05,
+    "contact_per_s": 3.0,
+    "contact_per_Ns": 0.1,
+    "backward_deg": 5,
+    "backward_scale_deg": 15,
+    "backward_weight": 6.0
+  },
+  "updates": 1250,
+  "checkpoint_start": "model_7675.pt",
+  "training_seed": 144,
+  "eval_seed": 2063,
+  "episode_s": "10s or six goals or three stagnant goals",
+  "control_dt": 0.02,
+  "target_bounds_xy_m": [
+    [
+      -6.551435470581055,
+      -2.2590789794921875
+    ],
+    [
+      -0.22856445610523224,
+      2.2590789794921875
+    ]
+  ],
+  "start_bounds_xy_m": [
+    [
+      -6.551435470581055,
+      -2.2590789794921875
+    ],
+    [
+      -0.22856445610523224,
+      2.2590789794921875
+    ]
+  ],
+  "spawn_target_sampling": "radius bins 0/.15/.5/1/1.5/2/3 probabilities .05/.15/.25/.25/.20/.10 reflected with inward diagonal fallback; (0.8+d) s x [1,.90,.85,.80], p=[.2,.2,.3,.3]",
+  "time_seed": 10144,
+  "time_probabilities": [
+    0.2,
+    0.2,
+    0.3,
+    0.3
+  ],
+  "time_factors": [
+    1.0,
+    0.9,
+    0.85,
+    0.8
+  ],
+  "nominal_foot_offsets_xy_m": [
+    [
+      0.028564453125,
+      0.2409210205078125
+    ],
+    [
+      -0.028564453125,
+      -0.2409210205078125
+    ]
+  ],
+  "nominal_gap_m": 0.4852169454097748,
+  "foot_spacing_window_m": [
+    0.31539100408554077,
+    0.7035645842552185
+  ],
+  "ready_deadline_s": 1.0,
+  "reset_pose": "ready8330-gap23.json",
+  "reference_file": "ready8330-gap23.json",
+  "output_scales": {
+    "leg": 0.38,
+    "other": 0.22
+  },
+  "network_output_clip": [
+    -10.0,
+    10.0
+  ],
+  "progress_weight": 20.0,
+  "foot_spacing_weight": 25.0,
+  "duration_weight": 0.5,
+  "progress_product": false,
+  "revoke_progress_on_failure": false,
+  "no_progress_window_s": 1.5,
+  "refresh_progress_distance_m": 0.03,
+  "max_step_length_m": 0.2,
+  "step_target_margin_m": 0.05,
+  "step_excess_weight": 1000.0,
+  "support_slip_speed_mps": 0.1,
+  "support_slip_weight": 40.0,
+  "excess_tilt_limit_deg": 35.0,
+  "excess_tilt_scale_deg": 14.999999999999998,
+  "excess_tilt_weight": 3.0,
+  "first_arrival_bonus": "10-5*elapsed_fraction",
+  "racket_ground_force_n": 2.0,
+  "racket_contact_terminates": false,
+  "reward_terms": [
+    "feet_progress",
+    "arrival_bonus",
+    "foot_spacing",
+    "step_length_excess",
+    "support_foot_slip",
+    "excess_tilt",
+    "root_tilt",
+    "low_root",
+    "joint_angle_change",
+    "joint_velocity_change",
+    "failure",
+    "duration_s",
+    "target_proximity",
+    "yaw",
+    "racket_ground_pressure",
+    "backward_lean",
+    "upper_ready_pose",
+    "upper_vel"
+  ],
+  "runner": {
+    "seed": 144,
+    "device": "cuda:0",
+    "num_steps_per_env": 24,
+    "max_iterations": 1250,
+    "empirical_normalization": null,
+    "obs_groups": {
+      "policy": [
+        "policy"
+      ],
+      "critic": [
+        "policy"
+      ]
+    },
+    "clip_actions": null,
+    "save_interval": 25,
+    "experiment_name": "wholebody_receive_move",
+    "run_name": "",
+    "logger": "tensorboard",
+    "neptune_project": "isaaclab",
+    "wandb_project": "isaaclab",
+    "resume": false,
+    "load_run": ".*",
+    "load_checkpoint": "model_.*.pt",
+    "class_name": "OnPolicyRunner",
+    "policy": {
+      "class_name": "ActorCritic",
+      "init_noise_std": 0.28,
+      "noise_std_type": "log",
+      "state_dependent_std": false,
+      "actor_obs_normalization": true,
+      "critic_obs_normalization": true,
+      "actor_hidden_dims": [
+        256,
+        256,
+        128
+      ],
+      "critic_hidden_dims": [
+        256,
+        256,
+        128
+      ],
+      "activation": "elu"
+    },
+    "algorithm": {
+      "class_name": "PPO",
+      "num_learning_epochs": 4,
+      "num_mini_batches": 4,
+      "learning_rate": 0.0003,
+      "schedule": "adaptive",
+      "gamma": 0.99,
+      "lam": 0.95,
+      "entropy_coef": 0.003,
+      "desired_kl": 0.01,
+      "max_grad_norm": 1.0,
+      "value_loss_coef": 1.0,
+      "use_clipped_value_loss": true,
+      "clip_param": 0.2,
+      "normalize_advantage_per_mini_batch": false,
+      "rnd_cfg": null,
+      "symmetry_cfg": null
+    }
+  }
+}

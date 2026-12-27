@@ -1,0 +1,32 @@
+{
+  "rewards": {
+    "event_bonuses": true,
+    "reference_pose_weight": 0.1,
+    "fall_penalty": 2.5,
+    "launch_up_reward_weight": 1.0,
+    "net_height_penalty_weight": 0.25,
+    "residual_clip_rad": 0.3,
+    "racket_approach_weight": 0.0,
+    "shot_shaping_scale": 0.25,
+    "over_net_reward": 1.5,
+    "in_court_reward": 5.0,
+    "recovery_balance_scale": 1.5,
+    "launch_velocity_scale": 0.1,
+    "post_hit_upright_per_second": 1.0,
+    "reference_pose_body_only": true,
+    "balance_all_steps": true,
+    "upright_all_steps": true,
+    "sweet_spot_window_weight": 12.5,
+    "joint_angle_change_weight": 0.02,
+    "joint_velocity_change_weight": 0.04,
+    "sweet_spot_window_half_width_s": 0.5,
+    "receive_stop_weight": 0.5,
+    "move_reference_offset_xy": [
+      0.624991611789327,
+      0.07907305466668758
+    ],
+    "move_prediction_seconds": 2.0,
+    "move_absolute_weight": 3.04,
+    "move_absolute_scale_m": 1.8
+  }
+}

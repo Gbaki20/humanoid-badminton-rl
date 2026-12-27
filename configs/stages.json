@@ -1,0 +1,8 @@
+{
+  "course_8330": {"start": 7830, "updates": 500, "seed": 41, "courts": 2048},
+  "course_1003": {"start": 12650, "updates": 1430, "seed": 41, "courts": 2048},
+  "locomotion": {"start": 7675, "updates": 1250, "seed": 144, "courts": 2048},
+  "striking": {"start": 13975, "updates": 400, "seed": 144, "courts": 2048},
+  "multi_shot": {"start": 24643, "updates": 1000, "seed": 144, "courts": 2048},
+  "self_play": {"start": 24893, "updates": 100, "seed": 144, "courts": 1024}
+}

@@ -1,0 +1,153 @@
+{
+  "checkpoint": "model_12650.pt",
+  "source": "configs/course_8330",
+  "seed": 41,
+  "courts": 2048,
+  "player_samples_per_step": 4096,
+  "updates": 2000,
+  "rally_seconds": 12.0,
+  "step_dt": 0.02,
+  "physics_dt": 0.001,
+  "obs_dim": 123,
+  "action_dim": 23,
+  "cooperative_hit_reward": 3.0,
+  "over_net_reward": 5.0,
+  "in_court_reward": 1.0,
+  "net_height": {
+    "weight": 3.0,
+    "target_m": 2.35,
+    "width_m": 0.35,
+    "penalty": "capped_exponential"
+  },
+  "receive_zone": {
+    "weight": 5.0,
+    "height_m": 0.5491122,
+    "penalty": "capped_exponential",
+    "center_forward_left_m": [
+      0.7070831775665285,
+      0.1154029592871666
+    ],
+    "widths_m": [
+      0.3,
+      0.22
+    ]
+  },
+  "excess_limb_acceleration": {
+    "threshold_rad_s2": 60.0,
+    "weight": 0.15
+  },
+  "foot_movement": {
+    "weight": 0.3,
+    "tolerance_m": 0.015,
+    "horizontal_scale_m": 0.08,
+    "lift_scale_m": 0.05
+  },
+  "root_movement": {
+    "weight": 0.3,
+    "tolerance_m": 0.05,
+    "horizontal_scale_m": 0.1
+  },
+  "player_reset": "submission",
+  "reset_events": [
+    "reset_shuttle_pose",
+    "reset_player_0_serve",
+    "reset_player_1_serve"
+  ],
+  "official_shuttle_drop": [
+    -2.55,
+    0.0,
+    2.2
+  ],
+  "new_optimizer": false,
+  "base_rewards": {
+    "event_bonuses": true,
+    "reference_pose_weight": 0.2,
+    "fall_penalty": 2.5,
+    "launch_up_reward_weight": 1.0,
+    "net_height_penalty_weight": 0.25,
+    "residual_clip_rad": 0.3,
+    "racket_approach_weight": 0.0,
+    "shot_shaping_scale": 0.25,
+    "over_net_reward": 1.5,
+    "in_court_reward": 5.0,
+    "recovery_balance_scale": 1.5,
+    "launch_velocity_scale": 0.1,
+    "post_hit_upright_per_second": 1.0,
+    "reference_pose_body_only": true,
+    "balance_all_steps": true,
+    "upright_all_steps": true,
+    "sweet_spot_window_weight": 12.5,
+    "joint_angle_change_weight": 0.02,
+    "joint_velocity_change_weight": 0.04,
+    "sweet_spot_window_half_width_s": 0.5,
+    "receive_stop_weight": 0.5,
+    "move_reference_offset_xy": [
+      0.624991611789327,
+      0.07907305466668758
+    ],
+    "move_prediction_seconds": 2.0,
+    "move_absolute_weight": 3.04,
+    "move_absolute_scale_m": 1.8
+  },
+  "runner": {
+    "seed": 41,
+    "device": "cuda:0",
+    "num_steps_per_env": 24,
+    "max_iterations": 500,
+    "empirical_normalization": null,
+    "obs_groups": {
+      "policy": [
+        "policy"
+      ],
+      "critic": [
+        "policy"
+      ]
+    },
+    "clip_actions": null,
+    "save_interval": 10,
+    "experiment_name": "cooperative_rally",
+    "run_name": "",
+    "logger": "tensorboard",
+    "neptune_project": "isaaclab",
+    "wandb_project": "isaaclab",
+    "resume": false,
+    "load_run": ".*",
+    "load_checkpoint": "model_.*.pt",
+    "class_name": "OnPolicyRunner",
+    "policy": {
+      "class_name": "ActorCritic",
+      "init_noise_std": 0.35,
+      "noise_std_type": "log",
+      "state_dependent_std": false,
+      "actor_obs_normalization": true,
+      "critic_obs_normalization": true,
+      "actor_hidden_dims": [
+        128,
+        128
+      ],
+      "critic_hidden_dims": [
+        128,
+        128
+      ],
+      "activation": "elu"
+    },
+    "algorithm": {
+      "class_name": "PPO",
+      "num_learning_epochs": 4,
+      "num_mini_batches": 4,
+      "learning_rate": 0.0003,
+      "schedule": "adaptive",
+      "gamma": 0.99,
+      "lam": 0.95,
+      "entropy_coef": 0.001,
+      "desired_kl": 0.01,
+      "max_grad_norm": 1.0,
+      "value_loss_coef": 1.0,
+      "use_clipped_value_loss": true,
+      "clip_param": 0.2,
+      "normalize_advantage_per_mini_batch": false,
+      "rnd_cfg": null,
+      "symmetry_cfg": null
+    }
+  }
+}

@@ -69,7 +69,8 @@
 !/docs/training.md
 !/evaluation/self_play.py
 !/results/movement.csv
-!/results/rally-09.csv
+!/results/rally9.csv
+!/results/scores.csv
 !/results/self-play.csv
 !/tools/check_results.py
 !/tools/check_sources.py

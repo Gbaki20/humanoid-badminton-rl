@@ -24,6 +24,12 @@ def arrived(rows):
 
 
 def main():
+    print("candidate  opponent  serve_score  receive_score")
+    for row in read("scores.csv"):
+        serve = int(row["serve_points"]) / int(row["serves"])
+        receive = int(row["receive_points"]) / int(row["receives"])
+        print(row["candidate"], row["opponent"], f"{serve:.1%}", f"{receive:.1%}")
+
     print("checkpoint  fast_arrived  arrived  hit  crossed  fell")
     for key, rows in groups("movement.csv", "checkpoint", 512):
         fast = [r for r in rows if float(r["required_mps"]) >= 1.5]
@@ -39,7 +45,7 @@ def main():
         print(key, *(hits.count(i) for i in range(3)), sum(h >= 3 for h in hits),
               max(hits), f"{sum(hits)/len(hits):.2f}", len(good), sep="\t")
 
-    frames = read("rally-09.csv")
+    frames = read("rally9.csv")
     for field in ("hits", "nets"):
         times = [int(b["step"]) * 0.02 for a, b in zip(frames, frames[1:])
                  if int(b[field]) > int(a[field])]
